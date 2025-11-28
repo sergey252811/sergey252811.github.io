@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Приложение для знакомств</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💕 Знакомство</h1>
+            <p class="subtitle">Сделай первый шаг!</p>
+        </header>
+
+        <!-- Выбор пола -->
+        <div class="gender-selector">
+            <button class="gender-btn active" data-gender="female" onclick="setGender('female')">
+                👩 Для девушки
+            </button>
+            <button class="gender-btn" data-gender="male" onclick="setGender('male')">
+                👨 Для парня
+            </button>
+        </div>
+
+        <!-- Основной экран с фразами -->
+        <div class="display-screen">
+            <div class="emoji-container" id="emojiContainer"></div>
+            <div class="phrase-display" id="phraseDisplay">
+                <p>Привет! 😊</p>
+            </div>
+        </div>
+
+        <!-- Кнопки фраз -->
+        <div class="phrase-buttons">
+            <h3>Выберите фразу:</h3>
+            <div class="button-grid" id="phraseButtons"></div>
+        </div>
+
+        <!-- Визуальные эффекты (смайлики) -->
+        <div class="emoji-effects">
+            <h3>Эффекты:</h3>
+            <div class="emoji-grid">
+                <button class="emoji-btn" onclick="showEmoji('❤️')">❤️</button>
+                <button class="emoji-btn" onclick="showEmoji('😊')">😊</button>
+                <button class="emoji-btn" onclick="showEmoji('😍')">😍</button>
+                <button class="emoji-btn" onclick="showEmoji('🌹')">🌹</button>
+                <button class="emoji-btn" onclick="showEmoji('✨')">✨</button>
+                <button class="emoji-btn" onclick="showEmoji('💐')">💐</button>
+                <button class="emoji-btn" onclick="showEmoji('🎉')">🎉</button>
+                <button class="emoji-btn" onclick="showEmoji('🔥')">🔥</button>
+            </div>
+        </div>
+
+        <!-- Контактная информация -->
+        <div class="contact-section">
+            <h3>Мои контакты:</h3>
+            
+            <!-- Телефон -->
+            <div class="contact-card">
+                <label>📱 Номер телефона:</label>
+                <div class="input-group">
+                    <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" value="">
+                    <button class="btn-primary" onclick="showPhone()">Показать</button>
+                </div>
+                <div class="phone-display" id="phoneDisplay"></div>
+            </div>
+
+            <!-- QR коды социальных сетей -->
+            <div class="contact-card">
+                <label>🌐 Социальные сети:</label>
+                <div class="social-inputs">
+                    <div class="social-input-group">
+                        <select id="socialType">
+                            <option value="instagram">Instagram</option>
+                            <option value="vk">VK</option>
+                            <option value="telegram">Telegram</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="custom">Другое</option>
+                        </select>
+                        <input type="text" id="socialLink" placeholder="https://instagram.com/username">
+                        <button class="btn-primary" onclick="generateQR()">Создать QR</button>
+                    </div>
+                </div>
+                <div class="qr-display" id="qrDisplay"></div>
+            </div>
+        </div>
+
+        <!-- Настройки -->
+        <div class="settings-section">
+            <button class="settings-btn" onclick="toggleSettings()">⚙️ Настройки</button>
+            <div class="settings-panel" id="settingsPanel">
+                <h3>Настройки отображения</h3>
+                <label>
+                    <input type="checkbox" id="animationToggle" checked onchange="toggleAnimations()">
+                    Включить анимации
+                </label>
+                <label>
+                    <input type="color" id="colorPicker" value="#ff69b4" onchange="changeThemeColor()">
+                    Цвет темы
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

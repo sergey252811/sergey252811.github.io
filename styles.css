@@ -1,0 +1,642 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #4169e1;
+    --secondary-color: #1e40af;
+    --bg-main: #FFFFFF;
+    --bg-secondary: #F6F6F6;
+    --border-color: #DCDCDC;
+    --text-primary: #555555;
+    --text-secondary: #AEAEAE;
+    --radius: 15px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 6px 25px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-secondary);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-primary);
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-main);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1em;
+    font-weight: 400;
+}
+
+/* Gender Selector */
+.gender-selector {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.gender-btn {
+    flex: 1;
+    padding: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    border: 2px solid var(--border-color);
+    background: var(--bg-main);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-primary);
+    min-height: 54px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.gender-btn:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-hover);
+    background: var(--bg-secondary);
+}
+
+.gender-btn:active {
+    transform: scale(0.98);
+}
+
+.gender-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow);
+}
+
+/* Display Screen */
+.display-screen {
+    position: relative;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.emoji-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.phrase-display {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.phrase-display p {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--text-primary);
+    animation: fadeInScale 0.5s ease;
+}
+
+/* Phrase Buttons */
+.phrase-buttons {
+    margin-bottom: 30px;
+}
+
+.phrase-buttons h3 {
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.phrase-btn {
+    padding: 12px 20px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1em;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.phrase-btn:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-hover);
+    background: var(--bg-main);
+    border-color: var(--primary-color);
+}
+
+.phrase-btn:active {
+    transform: scale(0.98);
+}
+
+/* Emoji Effects */
+.emoji-effects {
+    margin-bottom: 30px;
+}
+
+.emoji-effects h3 {
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.emoji-btn {
+    padding: 15px;
+    font-size: 2em;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.emoji-btn:hover {
+    transform: scale(1.02) rotate(5deg);
+    box-shadow: var(--shadow-hover);
+    background: var(--bg-secondary);
+}
+
+.emoji-btn:active {
+    transform: scale(0.95);
+}
+
+/* Floating Emoji Animation */
+.floating-emoji {
+    position: absolute;
+    font-size: 3em;
+    animation: floatUp 3s ease-in forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-300px) scale(1.5) rotate(360deg);
+    }
+}
+
+/* Contact Section */
+.contact-section {
+    margin-bottom: 30px;
+}
+
+.contact-section h3 {
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.contact-card {
+    background: var(--bg-secondary);
+    padding: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.contact-card label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.input-group .btn-primary {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.input-group input,
+.social-input-group input,
+.social-input-group select {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1em;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.social-input-group input:focus,
+.social-input-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.1);
+}
+
+.btn-primary {
+    padding: 12px 20px;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-hover);
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.phone-display {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    margin-top: 15px;
+    display: none;
+    box-shadow: var(--shadow);
+}
+
+.phone-display.show {
+    display: block;
+    animation: fadeInScale 0.5s ease;
+}
+
+.phone-display .phone-number {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Social Inputs */
+.social-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.qr-display {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    margin-top: 15px;
+    display: none;
+    box-shadow: var(--shadow);
+}
+
+.qr-display.show {
+    display: block;
+    animation: fadeInScale 0.5s ease;
+}
+
+/* Settings */
+.settings-section {
+    text-align: center;
+}
+
+.settings-btn {
+    padding: 12px 30px;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.settings-btn:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-hover);
+    background: var(--bg-secondary);
+}
+
+.settings-panel {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    text-align: left;
+    box-shadow: var(--shadow);
+}
+
+.settings-panel.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.settings-panel h3 {
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.settings-panel label {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 1em;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.settings-panel input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.settings-panel input[type="color"] {
+    margin-left: 10px;
+    padding: 5px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        border-radius: var(--radius);
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .phrase-display p {
+        font-size: 1.5em;
+    }
+
+    /* Кнопки выбора пола */
+    .gender-btn {
+        font-size: 1.1em;
+        padding: 16px 12px;
+        min-height: 50px;
+    }
+
+    /* Кнопки фраз */
+    .button-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .phrase-btn {
+        padding: 16px 20px;
+        font-size: 1.05em;
+        min-height: 50px;
+    }
+
+    /* Кнопки эмодзи */
+    .emoji-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .emoji-btn {
+        padding: 16px;
+        font-size: 2.2em;
+        min-height: 60px;
+    }
+
+    /* Основные кнопки */
+    .btn-primary {
+        padding: 16px 20px;
+        font-size: 1em;
+        min-height: 50px;
+    }
+
+    /* Кнопка "Показать" в input-group */
+    .input-group .btn-primary {
+        padding: 16px 24px;
+        min-width: 110px;
+    }
+
+    /* Кнопка настроек */
+    .settings-btn {
+        padding: 16px 32px;
+        font-size: 1.05em;
+        min-height: 50px;
+    }
+
+    /* Инпуты */
+    .input-group input,
+    .social-input-group input,
+    .social-input-group select {
+        padding: 16px 12px;
+        font-size: 1.05em;
+        min-height: 50px;
+    }
+
+    .phone-display .phone-number {
+        font-size: 1.8em;
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 1.7em;
+    }
+
+    /* Кнопки выбора пола */
+    .gender-btn {
+        font-size: 1em;
+        padding: 14px 10px;
+        min-height: 48px;
+    }
+
+    .display-screen {
+        padding: 30px 15px;
+        min-height: 200px;
+    }
+
+    .phrase-display p {
+        font-size: 1.3em;
+    }
+
+    /* Кнопки фраз */
+    .phrase-btn {
+        padding: 14px 16px;
+        font-size: 1em;
+        min-height: 48px;
+    }
+
+    /* Кнопки эмодзи */
+    .emoji-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .emoji-btn {
+        font-size: 2em;
+        padding: 12px;
+        min-height: 56px;
+    }
+
+    /* Основные кнопки */
+    .btn-primary {
+        padding: 14px 16px;
+        font-size: 0.95em;
+        min-height: 48px;
+    }
+
+    /* Кнопка "Показать" в input-group */
+    .input-group .btn-primary {
+        padding: 14px 20px;
+        min-width: 100px;
+    }
+
+    /* Кнопка настроек */
+    .settings-btn {
+        padding: 14px 28px;
+        font-size: 1em;
+        min-height: 48px;
+    }
+
+    /* Инпуты */
+    .input-group input,
+    .social-input-group input,
+    .social-input-group select {
+        padding: 14px 10px;
+        font-size: 1em;
+        min-height: 48px;
+    }
+
+    .phone-display .phone-number {
+        font-size: 1.5em;
+    }
+}
